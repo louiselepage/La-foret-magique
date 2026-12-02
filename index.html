@@ -1,0 +1,414 @@
+
+   ForetMagique
+│
+├── index.html
+└── url("images/foret-magique.png")
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>La Forêt Magique de Noël</title>
+
+<style>
+
+*{
+.forest{
+    font-size:4rem;
+    margin-top:20px;
+
+    text-shadow:
+    0 0 8px gold,
+    0 0 20px gold;
+}
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    color:white;
+    min-height:100vh;
+
+    background-image:url("foret-magique.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+.card{
+    background:rgba(10,20,50,0.70);
+    border:1px solid rgba(255,255,255,0.25);
+    backdrop-filter:blur(8px);
+    border-radius:25px;
+    padding:25px;
+    margin-top:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.35);
+}
+
+h1{
+    text-shadow:
+    0 0 10px rgba(255,215,0,0.6),
+    0 0 20px rgba(255,215,0,0.3);
+}
+
+input{
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    width:250px;
+    text-align:center;
+    font-size:1rem;
+}
+
+button{
+    background:#FFD54A;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:5px;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.hidden{
+    display:none;
+}
+
+.progress{
+    height:20px;
+    background:#ffffff33;
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:
+    linear-gradient(
+        90deg,
+        gold,
+        #fff3a0
+    );
+}
+
+.stars{
+    font-size:1.4rem;
+    margin:15px 0;
+    line-height:1.8;
+}
+
+.forest{
+    font-size:4rem;
+    margin-top:20px;
+
+    text-shadow:
+    0 0 8px gold,
+    0 0 20px gold;
+}
+.message{
+    background:rgba(255,255,255,0.12);
+    padding:15px;
+    border-radius:15px;
+    margin-top:15px;
+}
+
+.footer{
+    margin-top:30px;
+    opacity:0.9;
+}
+
+.final{
+    border:2px solid gold;
+    box-shadow:
+    0 0 20px rgba(255,215,0,0.5);
+}
+
+@media(max-width:768px){
+
+input{
+    width:100%;
+}
+
+button{
+    width:100%;
+}
+
+h1{
+    font-size:1.9rem;
+}
+
+.forest{
+    font-size:2.2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="accueil">
+
+<h1>🌲 La Forêt Magique de Noël ✨</h1>
+
+<div class="card">
+
+<p>Quel est ton prénom ?</p>
+
+<input
+type="text"
+id="prenom"
+placeholder="Écris ton prénom">
+
+<br><br>
+
+<button onclick="commencer()">
+⭐ Commencer l'aventure
+</button>
+
+</div>
+
+</div>
+
+<div id="jeu" class="hidden">
+
+<h1>🌲 La Forêt Magique ✨</h1>
+
+<div class="card" id="carte">
+
+<h2 id="bonjour"></h2>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<h3 id="compteur"></h3>
+
+<div class="stars" id="etoiles"></div>
+
+<button onclick="ajouterEtoile()">
+⭐ J'ai gagné une étoile
+</button>
+
+<button onclick="reinitialiser()">
+🔄 Recommencer
+</button>
+
+<div class="forest" id="foret">
+🌲✨
+</div>
+
+<div class="message" id="message">
+La forêt est calme et mystérieuse...
+</div>
+
+</div>
+
+<div class="footer">
+École Hubert-Perron • Louise Lepage
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let data = {
+prenom:"",
+etoiles:0
+};
+
+function charger(){
+
+const sauvegarde =
+localStorage.getItem("foretMagique");
+
+if(sauvegarde){
+
+data = JSON.parse(sauvegarde);
+
+document.getElementById("accueil")
+.classList.add("hidden");
+
+document.getElementById("jeu")
+.classList.remove("hidden");
+
+mettreAJour();
+
+}
+
+}
+
+function sauvegarder(){
+
+localStorage.setItem(
+"foretMagique",
+JSON.stringify(data)
+);
+
+}
+
+function commencer(){
+
+const prenom =
+document.getElementById("prenom")
+.value.trim();
+
+if(prenom===""){
+
+alert("Entre ton prénom.");
+
+return;
+
+}
+
+data.prenom = prenom;
+
+sauvegarder();
+
+document.getElementById("accueil")
+.classList.add("hidden");
+
+document.getElementById("jeu")
+.classList.remove("hidden");
+
+mettreAJour();
+
+}
+
+function ajouterEtoile(){
+
+if(data.etoiles<20){
+
+data.etoiles++;
+
+sauvegarder();
+
+mettreAJour();
+
+}
+
+}
+
+function mettreAJour(){
+
+document.getElementById("bonjour")
+.innerHTML =
+"Bonjour " +
+data.prenom +
+" 🌟";
+
+document.getElementById("compteur")
+.innerHTML =
+data.etoiles +
+" / 20 étoiles";
+
+let etoiles="";
+
+for(let i=0;i<20;i++){
+
+if(i<data.etoiles){
+etoiles+="⭐";
+}
+else{
+etoiles+="✩";
+}
+
+}
+
+document.getElementById("etoiles")
+.innerHTML = etoiles;
+
+document.getElementById("bar")
+.style.width =
+(data.etoiles/20*100)+"%";
+
+let foret = "🌲✨";
+let message =
+"La forêt est calme et mystérieuse...";
+
+if(data.etoiles>=5){
+
+foret = "🌲✨🦊";
+
+message =
+"🦊 Le renard magique est arrivé pour t'encourager !";
+
+}
+
+if(data.etoiles>=10){
+
+foret = "🌲✨🦊✨🦉";
+
+message =
+"🦉 Le hibou veille maintenant sur ta forêt.";
+
+}
+
+if(data.etoiles>=15){
+
+foret = "🌲✨🦊✨🦉✨🐇";
+
+message =
+"🐇 Les lapins des neiges sont venus jouer avec toi !";
+
+}
+
+if(data.etoiles>=20){
+
+foret = "🎄✨🦊✨🦉✨🐇";
+
+message =
+"🌟 Bravo " +
+data.prenom +
+" ! Toute la Forêt Magique s'est illuminée grâce à tes efforts !";
+
+document
+.getElementById("carte")
+.classList.add("final");
+
+}
+
+document.getElementById("foret")
+.innerHTML = foret;
+
+document.getElementById("message")
+.innerHTML = message;
+
+}
+
+function reinitialiser(){
+
+if(confirm(
+"Veux-tu recommencer l'aventure ?"
+)){
+
+localStorage.removeItem(
+"foretMagique"
+);
+
+location.reload();
+
+}
+
+}
+
+charger();
+
+</script>
+
+</body>
+</html>
